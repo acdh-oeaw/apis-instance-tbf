@@ -328,7 +328,7 @@ class Command(BaseCommand):
 
                 poster, poster_created = Poster.objects.get_or_create(
                     country=country,
-                    label=title,
+                    title=title,
                     notes=notes,
                     signature=signature,
                     status=status,
@@ -339,12 +339,12 @@ class Command(BaseCommand):
 
                 # log issues with Poster data when creating new objects
                 if poster_created:
-                    if poster.label == "":
+                    if poster.title == "":
                         logger.warning(f"Poster ID {poster.id} has no title.")
 
                     if poster.quantity == 0:
                         logger.warning(
-                            f'Poster "{poster.label}" (ID {poster.id}) has quantity 0.'
+                            f'Poster "{poster.title}" (ID {poster.id}) has quantity 0.'
                         )
 
                 if event_type:
@@ -621,11 +621,11 @@ class Command(BaseCommand):
                     else:
                         if poster_created:
                             logger.warning(
-                                f'No Event created – Poster "{poster.label}" (ID {poster.id}) promotes unknown event_type.'
+                                f'No Event created – Poster "{poster.title}" (ID {poster.id}) promotes unknown event_type.'
                             )
 
                 else:
                     if poster_created:
                         logger.warning(
-                            f'No Event created – Poster "{poster.label}" (ID {poster.id}) has empty event_type.'
+                            f'No Event created – Poster "{poster.title}" (ID {poster.id}) has empty event_type.'
                         )

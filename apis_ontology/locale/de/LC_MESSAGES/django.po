@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 10:37+0100\n"
+"POT-Creation-Date: 2026-11-24 10:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: K Kollmann <dev-kk@oeaw.ac.at>\n"
 "Language-Team: \n"
@@ -449,9 +449,9 @@ msgid "performances"
 msgstr "Aufführungen"
 
 #: apis_ontology/models.py
-msgctxt "verbose_name for Poster class field 'label'"
-msgid "label"
-msgstr "Bezeichnung"
+msgctxt "verbose_name for Poster designation"
+msgid "title"
+msgstr "Titel"
 
 #: apis_ontology/models.py
 msgid "signature"
