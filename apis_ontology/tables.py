@@ -140,9 +140,9 @@ class PerformanceTable(BaseEntityTable):
 
 
 class PosterTable(BaseEntityTable):
-    label = SortableLinkifyColumn()
+    title = SortableLinkifyColumn()
 
     class Meta(BaseEntityTable.Meta):
         model = Poster
-        fields = ["label", "signature", "year", "country", "notes"]
-        order_by = "label"
+        fields = ["title", "signature", "year", "country", "notes"]
+        order_by = "title"

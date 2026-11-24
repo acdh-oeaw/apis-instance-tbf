@@ -598,13 +598,11 @@ class Poster(LanguageMixin, BaseEntity):
     viewers/readers/the public.
     """
 
-    label = models.CharField(
+    title = models.CharField(
         blank=True,
         default="",
         max_length=4096,
-        verbose_name=pgettext_lazy(
-            "verbose_name for Poster class field 'label'", "label"
-        ),
+        verbose_name=pgettext_lazy("verbose_name for Poster designation", "title"),
     )
 
     signature = models.CharField(
@@ -671,10 +669,10 @@ class Poster(LanguageMixin, BaseEntity):
     class Meta:
         verbose_name = _("poster")
         verbose_name_plural = _("posters")
-        ordering = ["label"]
+        ordering = ["title"]
 
     def __str__(self):
-        return self.label
+        return self.title
 
 
 class WorkIsRealisedInExpression(BaseRelation):
