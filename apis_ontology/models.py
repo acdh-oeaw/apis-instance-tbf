@@ -1,5 +1,6 @@
 from apis_core.apis_entities.models import AbstractEntity
 from apis_core.entities.abc import E21_Person, E53_Place, E74_Group, Entity
+from apis_core.generic.abc import GenericModel
 from apis_core.history.models import VersionMixin
 from apis_core.relations.models import Relation
 from apis_core.utils.rdf import load_uri_using_path
@@ -125,6 +126,21 @@ class ChineseVarietyCodes(models.TextChoices):
 
     SIMPLIFIED = "Hans", pgettext_lazy("Chinese script varieties", "Han simplified")
     TRADITIONAL = "Hant", pgettext_lazy("Chinese script varieties", "Han traditional")
+
+
+class ImagePath(GenericModel):
+    """
+    Container for a path to an image on the imageproxy server.
+    """
+
+    path = models.CharField(
+        max_length=4096, verbose_name=_("path"), unique=True, null=False
+    )
+    comment = models.TextField(blank=True, default="", verbose_name=_("comment"))
+
+    class Meta:
+        verbose_name = _("image path")
+        verbose_name_plural = _("image paths")
 
 
 class BaseEntity(VersionMixin, Entity, AbstractEntity):
