@@ -1,6 +1,5 @@
 {% load i18n %}
 <div class="actions-column">
-
   {% if record.get_view_permission in perms %}
     <a title="{% translate "view" %}"
        href="{{ record.get_absolute_url }}"
@@ -29,5 +28,4 @@
        href="{{ record.get_duplicate_url }}">
       <span class="material-symbols-outlined">content_copy</span></a>
   {% endif %}
-
 </div>
