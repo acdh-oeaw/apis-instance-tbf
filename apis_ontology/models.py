@@ -6,6 +6,7 @@ from apis_core.generic.abc import GenericModel
 from apis_core.history.models import VersionMixin
 from apis_core.relations.models import Relation
 from apis_core.utils.rdf import load_uri_using_path
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import pgettext_lazy
@@ -320,12 +321,13 @@ class Expression(LanguageMixin, TitlesMixin, BaseEntity):
     https://www.cidoc-crm.org/extensions/lrmoo/html/LRMoo_v1.0.html#F2
     """
 
-    tbit_id = models.CharField(
+    tbit_id = models.PositiveSmallIntegerField(
         blank=True,
-        default="",
-        max_length=5,
+        null=True,
+        unique=True,
         verbose_name=_("TBit ID"),
         help_text=_('ID of "Thomas Bernhard in translation" translation'),
+        validators=[MinValueValidator(0), MaxValueValidator(1434)],
     )
 
     class Meta(TitlesMixin.Meta):
