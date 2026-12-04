@@ -1,3 +1,5 @@
+import pathlib
+
 from apis_core.apis_entities.models import AbstractEntity
 from apis_core.entities.abc import E21_Person, E53_Place, E74_Group, Entity
 from apis_core.generic.abc import GenericModel
@@ -141,6 +143,11 @@ class ImagePath(VersionMixin, GenericModel):
     class Meta:
         verbose_name = _("image path")
         verbose_name_plural = _("image paths")
+
+    def __str__(self):
+        img_path = pathlib.Path(self.path)
+        img_filename = img_path.name
+        return img_filename
 
 
 class BaseEntity(VersionMixin, Entity, AbstractEntity):
