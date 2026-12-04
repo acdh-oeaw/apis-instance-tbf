@@ -128,7 +128,7 @@ class ChineseVarietyCodes(models.TextChoices):
     TRADITIONAL = "Hant", pgettext_lazy("Chinese script varieties", "Han traditional")
 
 
-class ImagePath(GenericModel):
+class ImagePath(VersionMixin, GenericModel):
     """
     Container for a path to an image on the imageproxy server.
     """
