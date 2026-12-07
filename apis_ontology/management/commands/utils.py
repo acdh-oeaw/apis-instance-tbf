@@ -47,16 +47,18 @@ def tbit_split_language_tag(full_language_tag):
 
 def tbit_split_publication_details(input_string: str):
     """
-    Split `publication_details` contents into `other_title_information` and
-    `pages`.
+    Split Thomas Bernhard in translation publications'
+    "publication_details" contents into "other_title_information" and
+    "pages".
 
-    The TB in translation key `publication_details` may contain information
-    about issues/volumes and/or page references as values. If there is both,
-    additional title information comes first, followed by pages, separated
-    by a comma.
+    The TBit key "publication_details" may contain information about
+    issues/volumes and/or page references. With both present, additional
+    title information appears to always come first, followed by a page
+    reference (or references), separated by comma.
 
     Issues or volumes are usually referenced via numbers and/or years and/or
     titles. Occasionally, a full date is given.
+
     Page references are always prefixed with at least one "S." for "Seiten"
     and can be individual pages or page ranges. Multiple page references are
     separated from one another via slashes; typically (though not reliably),
