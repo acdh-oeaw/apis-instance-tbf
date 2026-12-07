@@ -157,13 +157,9 @@ class Command(BaseCommand):
             obj["relevant_pages"] = ""
 
             if pub_details := obj.get("publication_details", None):
-                other_title_information, relevant_pages = (
+                obj["other_title_information"], obj["relevant_pages"] = (
                     tbit_split_publication_details(pub_details)
                 )
-                if other_title_information:
-                    obj["other_title_information"] = other_title_information
-                if relevant_pages:
-                    obj["relevant_pages"] = relevant_pages
 
             # items
             obj["item_oeaw"] = False
