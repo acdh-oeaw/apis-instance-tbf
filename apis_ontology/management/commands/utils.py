@@ -66,8 +66,8 @@ def tbit_split_publication_details(input_string: str):
               337/5, S. 6-7 / S. 8-11
               7: »Correction«, S. 107-126
     """
-    other_title_information = None
-    pages = None
+    other_title_information = ""
+    pages = ""
 
     if isinstance(input_string, str):
         combined_info = input_string.split("S.")
