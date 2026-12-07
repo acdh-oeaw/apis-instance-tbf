@@ -9,7 +9,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "apis-acdhch-default-settings>=2.24.2,<2.25",
-    "apis-core-rdf>=0.68.1,<0.69",
+    "apis-core-rdf>=0.68.1,<0.76",
     "apis-typesense>=0.2.2",
     "django-interval>=0.5.4,<0.5.5",
     "imgproxy~=1.0.0",

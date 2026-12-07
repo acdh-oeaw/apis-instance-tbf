@@ -100,7 +100,7 @@ wheels = [
 
 [[package]]
 name = "apis-core-rdf"
-version = "0.68.1"
+version = "0.75.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "acdh-arche-assets" },
@@ -122,9 +122,9 @@ dependencies = [
     { name = "rdflib" },
     { name = "tablib" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e3/c8/3d257eaa3e7f9c701335719039fb975c7b1cf8ff0d973967d260b6dec3ca/apis_core_rdf-0.68.1.tar.gz", hash = "sha256:62f8b42d7e7023e6e25f2e780608b69c02fc1260364a8bc0547bcc2c62e63f92", size = 347220, upload-time = "2026-09-09T07:22:44.663Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2a/5f/963760d6163339afa6f6038735657065c1cf798067dd42f7d06ac38b2a45/apis_core_rdf-0.75.0.tar.gz", hash = "sha256:d5f622d978495c5968122fa81d941c68e1292fac6614125308f2f556212b6675", size = 394501, upload-time = "2026-12-03T17:44:40.888Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/88/e8/5c20095ab9472a4f999583169715917bad0f440797bb5971c6e0913e9195/apis_core_rdf-0.68.1-py3-none-any.whl", hash = "sha256:9b3591bd902360181c326c6ec3972db254da895e3095468040203deb125d912b", size = 314897, upload-time = "2026-09-09T07:22:42.99Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/1a/c6ffeae91cfbb7dad9a3a6a18cfea12cb2ec8704e99d020d9dd51af582d4/apis_core_rdf-0.75.0-py3-none-any.whl", hash = "sha256:e6ee6985336db5e32137151e9ab596a014b0f18848e296233e01f3143e8d5640", size = 332954, upload-time = "2026-12-03T17:44:39.272Z" },
 ]
 
 [[package]]
@@ -167,7 +167,7 @@ lint = [
 [package.metadata]
 requires-dist = [
     { name = "apis-acdhch-default-settings", specifier = ">=2.24.2,<2.25" },
-    { name = "apis-core-rdf", specifier = ">=0.68.1,<0.69" },
+    { name = "apis-core-rdf", specifier = ">=0.68.1,<0.76" },
     { name = "apis-typesense", specifier = ">=0.2.2", index = "https://gitlab.oeaw.ac.at/api/v4/projects/681/packages/pypi/simple" },
     { name = "django-interval", specifier = ">=0.5.4,<0.5.5" },
     { name = "imgproxy", specifier = "~=1.0.0" },
