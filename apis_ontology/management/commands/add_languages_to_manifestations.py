@@ -16,10 +16,9 @@ from apis_ontology.utils import (
     get_matching_language_variety_code,
     get_matching_primary_language_code,
     load_json_file,
-    split_tbit_language_tag,
 )
 
-from .utils import TBIT_PUBLICATIONS
+from .utils import TBIT_PUBLICATIONS, tbit_split_language_tag
 
 logger = logging.getLogger(__name__)
 
@@ -91,7 +90,7 @@ class Command(BaseCommand):
                 continue
 
             # parse language value, e.g. "fr" or "pt_br" or "zh_hans"
-            primary_language_raw, language_variety_raw = split_tbit_language_tag(
+            primary_language_raw, language_variety_raw = tbit_split_language_tag(
                 language
             )
 

@@ -14,3 +14,76 @@ TBIT_PUBLICATIONS = "data/translations/publications.json"
 TBIT_TRANSLATIONS = "data/translations/translations.json"
 TBIT_TRANSLATORS = "data/translations/translators.json"
 TBIT_WORKS = "data/translations/works.json"
+
+
+def tbit_split_language_tag(full_language_tag):
+    """
+    Split TBit language information into a primary language and its variety
+    where applicable.
+
+    Primary languages are represented by ISO 639-1 two-letter codes.
+    Varieties can be either region subtags using ISO 3166-1 alpha-2 codes,
+    or script subtags using ISO 15924 codes.
+
+    In TBit, primary languages and varieties are typically separated by an
+    underscore instead of a hyphen, and all characters are lowercased.
+
+    :param tbit_language_tag: a TBit language tag, e.g. "fr" or "pt_br" or "zh_hans"
+    :type tbit_language_tag: str
+    :return: a tuple containing strings for the primary language and variety,
+             or empty strings if the input is empty or invalid
+    :rtype: tuple
+    """
+    if not full_language_tag:
+        return "", ""
+
+    parts = full_language_tag.lower().split("_")
+
+    primary_language = parts[0] if len(parts) > 0 else ""
+    variety = parts[1] if len(parts) > 1 else ""
+
+    return primary_language, variety
+
+
+def tbit_split_publication_details(input_string: str):
+    """
+    Split `publication_details` contents into `other_title_information` and
+    `pages`.
+
+    The TB in translation key `publication_details` may contain information
+    about issues/volumes and/or page references as values. If there is both,
+    additional title information comes first, followed by pages, separated
+    by a comma.
+
+    Issues or volumes are usually referenced via numbers and/or years and/or
+    titles. Occasionally, a full date is given.
+    Page references are always prefixed with at least one "S." for "Seiten"
+    and can be individual pages or page ranges. Multiple page references are
+    separated from one another via slashes; typically (though not reliably),
+    subsequent page references are each individually prefixed with "S.".
+    Examples: S. 5-8 / 27-84
+              36-37, S. 209
+              337/5, S. 6-7 / S. 8-11
+              7: »Correction«, S. 107-126
+    """
+    other_title_information = None
+    pages = None
+
+    if isinstance(input_string, str):
+        combined_info = input_string.split("S.")
+        other_title_information = combined_info[0].strip(" ,")
+
+        page_refs = []
+        for page_ref in combined_info[1:]:
+            # clean up stray slashes and whitespace
+            page_ref = page_ref.strip(" /")
+            if multiple_refs := page_ref.split("/"):
+                # page refs not prefixed with "S." need further splitting up
+                for ref in multiple_refs:
+                    ref = ref.strip()
+                    if ref:
+                        page_refs.append(ref)
+
+        pages = "; ".join(page_refs)
+
+    return other_title_information, pages

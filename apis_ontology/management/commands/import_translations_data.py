@@ -26,53 +26,10 @@ from .utils import (
     TBIT_TRANSLATORS,
     TBIT_WORKS,
     WIKIDATA_URL,
+    tbit_split_publication_details,
 )
 
 logger = logging.getLogger(__name__)
-
-
-def split_publication_details(input_string: str):
-    """
-    Split `publication_details` contents into `other_title_information` and
-    `pages`.
-
-    The TB in translation key `publication_details` may contain information
-    about issues/volumes and/or page references as values. If there is both,
-    additional title information comes first, followed by pages, separated
-    by a comma.
-
-    Issues or volumes are usually referenced via numbers and/or years and/or
-    titles. Occasionally, a full date is given.
-    Page references are always prefixed with at least one "S." for "Seiten"
-    and can be individual pages or page ranges. Multiple page references are
-    separated from one another via slashes; typically (though not reliably),
-    subsequent page references are each individually prefixed with "S.".
-    Examples: S. 5-8 / 27-84
-              36-37, S. 209
-              337/5, S. 6-7 / S. 8-11
-              7: »Correction«, S. 107-126
-    """
-    other_title_information = None
-    pages = None
-
-    if isinstance(input_string, str):
-        combined_info = input_string.split("S.")
-        other_title_information = combined_info[0].strip(" ,")
-
-        page_refs = []
-        for page_ref in combined_info[1:]:
-            # clean up stray slashes and whitespace
-            page_ref = page_ref.strip(" /")
-            if multiple_refs := page_ref.split("/"):
-                # page refs not prefixed with "S." need further splitting up
-                for ref in multiple_refs:
-                    ref = ref.strip()
-                    if ref:
-                        page_refs.append(ref)
-
-        pages = "; ".join(page_refs)
-
-    return other_title_information, pages
 
 
 class Command(BaseCommand):
@@ -200,8 +157,8 @@ class Command(BaseCommand):
             obj["relevant_pages"] = ""
 
             if pub_details := obj.get("publication_details", None):
-                other_title_information, relevant_pages = split_publication_details(
-                    pub_details
+                other_title_information, relevant_pages = (
+                    tbit_split_publication_details(pub_details)
                 )
                 if other_title_information:
                     obj["other_title_information"] = other_title_information
