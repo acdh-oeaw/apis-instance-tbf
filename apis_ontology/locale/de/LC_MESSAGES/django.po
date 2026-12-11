@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 13:21+0100\n"
+"POT-Creation-Date: 2026-11-17 17:00+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: K Kollmann <dev-kk@oeaw.ac.at>\n"
 "Language-Team: \n"
@@ -275,6 +275,14 @@ msgid "Han traditional"
 msgstr "Langzeichen"
 
 #: apis_ontology/models.py
+msgid "work expression"
+msgstr "Werksexpression"
+
+#: apis_ontology/models.py
+msgid "translation expression"
+msgstr "Übersetzungsexpression"
+
+#: apis_ontology/models.py
 msgid "path"
 msgstr "Pfad"
 
@@ -337,6 +345,10 @@ msgstr "Werk"
 #: apis_ontology/models.py
 msgid "works"
 msgstr "Werke"
+
+#: apis_ontology/models.py
+msgid "expression type"
+msgstr "Expressionstyp"
 
 #: apis_ontology/models.py
 msgid "TBit ID"

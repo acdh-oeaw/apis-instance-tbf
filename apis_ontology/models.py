@@ -130,6 +130,15 @@ class ChineseVarietyCodes(models.TextChoices):
     TRADITIONAL = "Hant", pgettext_lazy("Chinese script varieties", "Han traditional")
 
 
+class ExpressionType(models.TextChoices):
+    """
+    Differentiate between types of Expression.
+    """
+
+    WORK = "work expression", _("work expression")
+    TRANSLATION = "translation expression", _("translation expression")
+
+
 class ImagePath(VersionMixin, GenericModel):
     """
     Container for a path to an image on the imageproxy server.
@@ -319,6 +328,14 @@ class Expression(LanguageMixin, TitlesMixin, BaseEntity):
     Based on LRMoo class F2 Expression:
     https://www.cidoc-crm.org/extensions/lrmoo/html/LRMoo_v1.0.html#F2
     """
+
+    expression_type = models.CharField(
+        max_length=1024,
+        choices=ExpressionType,
+        blank=False,
+        default="",
+        verbose_name=_("expression type"),
+    )
 
     tbit_id = models.CharField(
         blank=True,
