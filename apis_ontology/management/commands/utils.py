@@ -117,3 +117,40 @@ def tbit_split_publication_details(input_string: str):
         pages = "; ".join(page_refs)
 
     return other_title_information, pages
+
+
+def tbit_split_translator_name(translator_name: str):
+    """
+    Split a given Thomas Bernhard in translation translator's name into
+    surname and forename.
+
+    TBit translator names follow the format "Surname, Forename" when more
+    than a single name is given.
+
+    Note:
+    This function does not attempt to identify or deal with multiple surnames
+    or forenames. If a comma is found, everything before it is considered part
+    of the surname; everything after it is considered part of the forename.
+    If there is no comma, the entire name is considered the surname and the
+    forename is left empty.
+
+    :param translator_name: a string containing a TBit translator name
+    :type translator_name: str
+    :return: a tuple containing the surname and forename as strings,
+             or empty strings if the input is empty or not a string
+    :rtype: tuple
+    """
+    surname = ""
+    forename = ""
+
+    if not isinstance(translator_name, str):
+        return surname, forename
+
+    name_parts = translator_name.strip().split(",", 1)
+
+    surname = name_parts[0].strip()
+
+    if len(name_parts) > 1:
+        forename = name_parts[1].strip()
+
+    return surname, forename

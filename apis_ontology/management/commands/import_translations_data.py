@@ -28,6 +28,7 @@ from .utils import (
     WIKIDATA_URL,
     tbit_normalise_years,
     tbit_split_publication_details,
+    tbit_split_translator_name,
 )
 
 logger = logging.getLogger(__name__)
@@ -89,15 +90,10 @@ class Command(BaseCommand):
 
         # clean up base data for Persons / TBit translators
         for obj in translators:
-            # split translator names into forenames and surnames
             name = obj["name"] or ""
-            name_parts = name.split(",", 1)
 
-            obj["surname"] = name_parts[0].strip()
-            if len(name_parts) > 1:
-                obj["forename"] = name_parts[1].strip()
-            else:
-                obj["forename"] = ""
+            # split translator names into forenames and surnames
+            obj["surname"], obj["forename"] = tbit_split_translator_name(name)
 
         # clean up base data for Works / TBit works
         for obj in t_works:
