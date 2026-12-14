@@ -2,6 +2,10 @@
 Utility/helper functions specific to management commands.
 """
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 GND_URL = "https://d-nb.info/gnd/"
 WIKIDATA_URL = "http://www.wikidata.org/entity/"
 
@@ -14,6 +18,30 @@ TBIT_PUBLICATIONS = "data/translations/publications.json"
 TBIT_TRANSLATIONS = "data/translations/translations.json"
 TBIT_TRANSLATORS = "data/translations/translators.json"
 TBIT_WORKS = "data/translations/works.json"
+
+
+def tbit_normalise_years(year):
+    """
+    Normalise Thomas Bernhard in translation values for years.
+
+    Return a string representing the year in TBit publication data.
+
+    :param year: a four-digit number, most likely an integer or string,
+                 or None if no year is given
+    :type year: int, str, None or unknown type
+    :return: year as a string, or an empty string if conversion from integer
+             is unsuccessful
+    :rtype: str
+    """
+    year = year or ""
+
+    if year and isinstance(year, int):
+        year = str(year)
+    elif year and not isinstance(year, str):
+        logger.warning(f"Year '{year}' is of unknown data type.")
+        year = ""
+
+    return year
 
 
 def tbit_split_language_tag(full_language_tag):
