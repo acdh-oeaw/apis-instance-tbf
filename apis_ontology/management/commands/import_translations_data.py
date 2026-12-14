@@ -26,6 +26,7 @@ from .utils import (
     TBIT_TRANSLATORS,
     TBIT_WORKS,
     WIKIDATA_URL,
+    tbit_normalise_years,
     tbit_split_publication_details,
 )
 
@@ -100,8 +101,6 @@ class Command(BaseCommand):
 
         # clean up base data for Works / TBit works
         for obj in t_works:
-            tbit_id = obj.get("id")
-
             # set non-existent title, short_title, category to empty string
             title = obj["title"] or ""
             short_title = obj["short_title"] or ""
@@ -111,23 +110,12 @@ class Command(BaseCommand):
             obj["short_title"] = short_title.strip()
             obj["category"] = category.strip()
 
-            # normalise data type for year
-            year = obj["year"] or ""
-
-            if year and isinstance(year, int):
-                year = str(year)
-            elif year and not isinstance(year, str):
-                logger.warning(
-                    f"Work {title} (tbit_id {tbit_id}) has year of unknown type."
-                )
-                year = ""
-
+            year = tbit_normalise_years(obj["year"] or "")
             obj["year"] = year
 
         # clean up base data for Manifestations / TBit publications
         for obj in publications:
             # set non-existent values empty string
-            tbit_id = obj.get("id")
             title = obj["title"] or ""
             short_title = obj["short_title"] or ""
             publisher = obj["publisher"] or ""
@@ -140,16 +128,7 @@ class Command(BaseCommand):
             obj["language"] = language.strip()
             obj["year_display"] = year_display.strip()
 
-            # normalise data type for year
-            year = obj["year"] or ""
-            if year and isinstance(year, int):
-                year = str(year)
-            elif year and not isinstance(year, str):
-                logger.warning(
-                    f"Manifestation {title} (tbit_id {tbit_id}) has year of unknown type."
-                )
-                year = ""
-
+            year = tbit_normalise_years(obj["year"] or "")
             obj["year"] = year
 
             # split publication_details up in manifestation info and pages
