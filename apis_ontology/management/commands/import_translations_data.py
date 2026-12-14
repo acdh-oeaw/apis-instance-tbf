@@ -127,7 +127,7 @@ class Command(BaseCommand):
         # clean up base data for Manifestations / TBit publications
         for obj in publications:
             # set non-existent values empty string
-            tbit_id = obj["title"]
+            tbit_id = obj.get("id")
             title = obj["title"] or ""
             short_title = obj["short_title"] or ""
             publisher = obj["publisher"] or ""
