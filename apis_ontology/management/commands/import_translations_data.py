@@ -248,7 +248,6 @@ class Command(BaseCommand):
         # add Works – lookup/create ones with GND IDs first
         for t_work in [tw for tw in t_works if tw["gnd"]]:
             work = None
-            tbit_id = t_work["id"]
             gnd = t_work["gnd"]
             title = t_work["title"]
             short_title = t_work["short_title"]
@@ -307,7 +306,6 @@ class Command(BaseCommand):
 
         # add Works without GND IDs
         for t_work in [tw for tw in t_works if not tw["gnd"] or tw.get("add_manually")]:
-            tbit_id = t_work["id"]
             title = t_work["title"]
             short_title = t_work["short_title"]
             tbit_category = t_work["category"]
