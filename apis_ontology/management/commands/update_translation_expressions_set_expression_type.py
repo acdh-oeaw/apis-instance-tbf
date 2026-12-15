@@ -38,9 +38,11 @@ class Command(BaseCommand):
 
         # query PersonIsTranslatorOfExpression for valid/active relations
         # and retrieve all Expression IDs
-        expressions_with_translators = PersonIsTranslatorOfExpression.objects.exclude(
-            obj_object_id__isnull=True
-        ).values_list("obj_object_id", flat=True)
+        expressions_with_translators = (
+            PersonIsTranslatorOfExpression.objects.exclude(obj_object_id__isnull=True)
+            .exclude(subj_object_id__isnull=True)
+            .values_list("obj_object_id", flat=True)
+        )
 
         # fetch Expressions whose IDs match
         translation_expressions = Expression.objects.filter(
