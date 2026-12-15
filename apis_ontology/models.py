@@ -462,6 +462,15 @@ class Person(BaseEntity, E21_Person):
     https://www.cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E21
     """
 
+    tbit_pid = models.PositiveSmallIntegerField(
+        blank=True,
+        null=True,
+        unique=True,
+        verbose_name=_("TBit ID"),
+        help_text=_('ID of "Thomas Bernhard in translation" translator'),
+        validators=[MinValueValidator(0), MaxValueValidator(440)],
+    )
+
     class Meta(E21_Person.Meta):
         pass
 
