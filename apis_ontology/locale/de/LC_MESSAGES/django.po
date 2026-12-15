@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 17:00+0100\n"
+"POT-Creation-Date: 2026-12-15 13:56+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: K Kollmann <dev-kk@oeaw.ac.at>\n"
 "Language-Team: \n"
@@ -445,6 +445,10 @@ msgstr "Exemplar"
 #: apis_ontology/models.py
 msgid "items"
 msgstr "Exemplare"
+
+#: apis_ontology/models.py
+msgid "ID of \"Thomas Bernhard in translation\" translator"
+msgstr "\"Thomas Bernhard in translation\"-Übersetzer:innen-ID"
 
 #: apis_ontology/models.py
 msgctxt "verbose_name for Event class field 'label'"

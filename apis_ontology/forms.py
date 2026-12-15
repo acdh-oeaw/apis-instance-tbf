@@ -83,3 +83,11 @@ class ManifestationForm(BaseModelForm):
                 # TBit publications, to prevent (accidental) data manipulation
                 self.fields["primary_language"].disabled = True
                 self.fields["language_variety"].disabled = True
+
+
+class PersonForm(BaseModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        if self.instance and self.instance.pk:
+            self.fields["tbit_pid"].disabled = True
