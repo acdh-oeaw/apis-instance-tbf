@@ -149,6 +149,18 @@ class ImagePath(VersionMixin, GenericModel):
         max_length=4096, verbose_name=_("path"), unique=True, null=False
     )
     comment = models.TextField(blank=True, default="", verbose_name=_("comment"))
+    height = models.PositiveIntegerField(
+        blank=True,
+        default=1,
+        help_text=_("unit: px"),
+        verbose_name=_("height"),
+    )
+    width = models.PositiveIntegerField(
+        blank=True,
+        default=1,
+        help_text=_("unit: px"),
+        verbose_name=_("width"),
+    )
 
     class Meta:
         verbose_name = _("image path")
