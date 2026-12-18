@@ -195,8 +195,8 @@ class Command(BaseCommand):
         msg_skipped = f"  Skipped:  {skipped_count} Manifestations (tbit_shelfmark already exists)"
         msg_pub_skipped = f"  Skipped:  {skipped_pub_count} TBit publication"
 
-        msg_errors = f"  Errors warnings: {error_count}"
-        msg_warnings = f"  Other warnings: {warning_count}"
+        msg_errors = f"  Errors: {error_count}"
+        msg_warnings = f"  Warnings: {warning_count}"
 
         self.stdout.write(f"  Total publications: {total_pub_count}")
         self.stdout.write(self.style.SUCCESS(msg_created))
