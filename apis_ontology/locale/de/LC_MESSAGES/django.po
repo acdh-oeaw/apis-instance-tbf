@@ -521,7 +521,7 @@ msgstr "Anmerkungen"
 
 #: apis_ontology/models.py
 msgid "unit: mm"
-msgstr "in mm"
+msgstr "Einheit: Millimeter"
 
 #: apis_ontology/models.py
 msgid "quantity"
