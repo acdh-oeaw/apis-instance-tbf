@@ -56,6 +56,10 @@ class Command(BaseCommand):
         for exp in translation_expressions:
             exp_id = exp.id
             exp_title = exp.title
+            exp_type = exp.expression_type
+
+            if exp_type:
+                continue
 
             if apply_changes:
                 try:
