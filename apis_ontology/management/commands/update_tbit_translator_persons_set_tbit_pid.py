@@ -1,10 +1,11 @@
 """
-Compare existing Person instances with Thomas Bernhard in translation data and
-assign TBit translator IDs to Persons who are identifiable as TBit translators.
+Compare existing Person instances with TBit data and assign TBit translator IDs
+to Persons who are identifiable as TBit translators.
 
-Relevant Persons are expected to match TBit translators by name and to be
-related to Expressions which are related to TBit Manifestations via
-PersonIsTranslatorOfExpression relations.
+Persons are matched by comparing the GND and Wikidate Uris associated with them
+with the "gnd" values set for Thomas Bernhard in translation translators (which
+were used to create these Uris in the first place during the initial import of
+TBit data). As a fallback, a name-based comparison is performed.
 """
 
 import logging
