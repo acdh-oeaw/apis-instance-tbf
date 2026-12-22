@@ -20,12 +20,11 @@ from apis_ontology.models import (
 from apis_ontology.utils import delete_objects, get_ct, load_json_file
 
 from .utils import (
-    GND_URL,
     TBIT_PUBLICATIONS,
     TBIT_TRANSLATIONS,
     TBIT_TRANSLATORS,
     TBIT_WORKS,
-    WIKIDATA_URL,
+    tbit_construct_external_uris,
     tbit_normalise_years,
     tbit_split_publication_details,
     tbit_split_translator_name,
@@ -162,48 +161,54 @@ class Command(BaseCommand):
             surname = translator["surname"]
             forename = translator["forename"]
 
-            if gnd.startswith("Q"):
-                data_source = WIKIDATA_URL + gnd
-            else:
-                data_source = GND_URL + gnd
+            if external_uris := tbit_construct_external_uris(gnd):
+                for data_source in external_uris:
+                    # check if data uri exists
+                    if uri := Uri.objects.filter(
+                        uri=data_source,
+                        content_type=get_ct(Person),
+                        object_id__isnull=False,
+                    ).first():
+                        person = uri.content_object
 
-            # check if data uri exists
-            if uri := Uri.objects.filter(
-                uri=data_source, content_type=get_ct(Person), object_id__isnull=False
-            ).first():
-                person = uri.content_object
+                    # (re)import data if this is the only (external) Uri so far (to add more sources)
+                    if (
+                        Uri.objects.filter(
+                            uri__isnull=False,
+                            content_type=get_ct(Person),
+                            object_id=uri.object_id,
+                        ).count()
+                        <= 2
+                    ):
+                        person = None
 
-                # (re)import data if this is the only (external) Uri so far (to add more sources)
-                if Uri.objects.filter(object_id=uri.object_id).count() <= 2:
-                    person = None
-
-            if not person:
-                try:
-                    person = Person.import_from(data_source)
-                except ImproperlyConfigured as e:
-                    # sometimes connection to GND fails...
-                    logger.error(f"{forename} {surname}: {e}")
-                except Exception as e:
-                    logger.error(e)
-                finally:
                     if not person:
-                        for index, item in enumerate(translators):
-                            if item["gnd"] == gnd:
-                                translators[index]["add_manually"] = True
+                        try:
+                            person = Person.import_from(data_source)
+                        except ImproperlyConfigured as e:
+                            # sometimes connection to GND fails...
+                            logger.error(f"{forename} {surname}: {e}")
+                        except Exception as e:
+                            logger.error(e)
+                        finally:
+                            if not person:
+                                for index, item in enumerate(translators):
+                                    if item["gnd"] == gnd:
+                                        translators[index]["add_manually"] = True
 
-            if person:
-                # prefer TBIT data over existing/newly imported data
-                update_fields = []
+                    if person:
+                        # prefer TBIT data over existing/newly imported data
+                        update_fields = []
 
-                if person.surname != surname:
-                    update_fields.append("surname")
-                    person.surname = surname
-                if person.forename != forename:
-                    update_fields.append("surname")
-                    person.forename = forename
+                        if person.surname != surname:
+                            update_fields.append("surname")
+                            person.surname = surname
+                        if person.forename != forename:
+                            update_fields.append("surname")
+                            person.forename = forename
 
-                if update_fields:
-                    person.save(update_fields=update_fields)
+                        if update_fields:
+                            person.save(update_fields=update_fields)
 
         # add translators / Persons without GND IDs
         for translator in [
@@ -229,55 +234,56 @@ class Command(BaseCommand):
             tbit_category = t_work["category"]
             year = t_work["year"]
 
-            if gnd.startswith("Q"):
-                data_source = WIKIDATA_URL + gnd
-            else:
-                data_source = GND_URL + gnd
+            if external_uris := tbit_construct_external_uris(gnd):
+                for data_source in external_uris:
+                    # check if data uri exists
+                    if uri := Uri.objects.filter(
+                        uri=data_source,
+                        content_type=get_ct(Work),
+                        object_id__isnull=False,
+                    ).first():
+                        work = uri.content_object
 
-            # check if data uri exists
-            if uri := Uri.objects.filter(
-                uri=data_source,
-                content_type=get_ct(Work),
-                object_id__isnull=False,
-            ).first():
-                work = uri.content_object
-
-            if not work:
-                try:
-                    work = Work.import_from(data_source)
-                except ImproperlyConfigured as e:
-                    # sometimes connection to GND fails...
-                    logger.error(f"{title}: {e}")
-                except Exception as e:
-                    logger.error(e)
-                finally:
                     if not work:
-                        for index, item in enumerate(t_works):
-                            if item["gnd"] == gnd:
-                                t_works[index]["add_manually"] = True
+                        try:
+                            work = Work.import_from(data_source)
+                        except ImproperlyConfigured as e:
+                            # sometimes connection to GND fails...
+                            logger.error(f"{title}: {e}")
+                        except Exception as e:
+                            logger.error(e)
+                        finally:
+                            if not work:
+                                for index, item in enumerate(t_works):
+                                    if item["gnd"] == gnd:
+                                        t_works[index]["add_manually"] = True
 
-            if work:
-                # prefer TBIT data over existing/newly imported data
-                update_fields = []
+                    if work:
+                        # prefer TBIT data over existing/newly imported data
+                        update_fields = []
 
-                if work.title != title:
-                    update_fields.append("title")
-                    work.title = title
+                        if work.title != title:
+                            update_fields.append("title")
+                            work.title = title
 
-                if work.tbit_category != tbit_category:
-                    update_fields.append("tbit_category")
-                    work.tbit_category = tbit_category
+                        if work.tbit_category != tbit_category:
+                            update_fields.append("tbit_category")
+                            work.tbit_category = tbit_category
 
-                # save TBIT short_title to other_title_information field
-                if short_title and short_title not in work.other_title_information:
-                    update_fields.append("other_title_information")
-                    if work.other_title_information:
-                        work.other_title_information += f" (short title: {short_title})"
-                    else:
-                        work.other_title_information = f"(short title: {short_title})"
+                    # save TBIT short_title to other_title_information field
+                    if short_title and short_title not in work.other_title_information:
+                        update_fields.append("other_title_information")
+                        if work.other_title_information:
+                            work.other_title_information += (
+                                f" (short title: {short_title})"
+                            )
+                        else:
+                            work.other_title_information = (
+                                f"(short title: {short_title})"
+                            )
 
-                if update_fields:
-                    work.save(update_fields=update_fields)
+                            if update_fields:
+                                work.save(update_fields=update_fields)
 
         # add Works without GND IDs
         for t_work in [tw for tw in t_works if not tw["gnd"] or tw.get("add_manually")]:

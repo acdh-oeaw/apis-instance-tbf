@@ -20,6 +20,44 @@ TBIT_TRANSLATORS = "data/translations/translators.json"
 TBIT_WORKS = "data/translations/works.json"
 
 
+def tbit_construct_external_uris(external_id=None):
+    """
+    Construct GND and Wikidata URIs from "gnd" values in TBit data.
+
+    "gnd" typically contains a single ID, which is a GND ID if it
+    starts with a number, or a Wikidata ID if it starts with "Q".
+
+    A single value is not guaranteed, however, and "gnd" may also be null.
+    If there is more than one value, a slash is expected as separator.
+
+    :param external_id: a string representing the ID of an object hosted
+                        by an external data provider, like the GND or Wikidata
+    :type external_id: str or None
+    :return: a list containing the constructed URLs, or an empty list
+    :rtype: list
+    """
+    identifiers = uris = []
+
+    if not external_id or not isinstance(external_id, str):
+        return uris
+
+    external_id = external_id.strip()
+
+    if multiple_ids := external_id.split("/"):
+        for i in multiple_ids:
+            i = i.strip()
+            if i:
+                identifiers.append(i)
+    else:
+        identifiers.append(external_id)
+
+    uris.append(
+        [WIKIDATA_URL + i if i.startswith("Q") else GND_URL + i for i in identifiers]
+    )
+
+    return uris
+
+
 def tbit_normalise_years(year):
     """
     Normalise Thomas Bernhard in translation values for years.
