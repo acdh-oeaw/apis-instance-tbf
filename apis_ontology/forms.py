@@ -54,15 +54,6 @@ class BaseModelForm(GenericModelForm):
         return choice_fields
 
 
-class WorkFilterSetForm(BaseFilterSetForm):
-    columns_exclude = ["tbit_category"]
-
-
-class WorkForm(BaseModelForm):
-    class Meta(GenericModelForm.Meta):
-        exclude = ["tbit_category"]
-
-
 class ExpressionForm(BaseModelForm):
     class Meta(GenericModelForm.Meta):
         exclude = ["tbit_id"]
@@ -85,3 +76,12 @@ class ManifestationForm(BaseModelForm):
 class PersonForm(BaseModelForm):
     class Meta(GenericModelForm.Meta):
         exclude = ["tbit_pid"]
+
+
+class WorkFilterSetForm(BaseFilterSetForm):
+    columns_exclude = ["tbit_category"]
+
+
+class WorkForm(BaseModelForm):
+    class Meta(GenericModelForm.Meta):
+        exclude = ["tbit_category"]
