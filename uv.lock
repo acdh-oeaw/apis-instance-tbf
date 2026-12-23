@@ -101,7 +101,7 @@ wheels = [
 
 [[package]]
 name = "apis-core-rdf"
-version = "0.73.1"
+version = "0.76.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "acdh-arche-assets" },
@@ -123,9 +123,9 @@ dependencies = [
     { name = "rdflib" },
     { name = "tablib" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/54/93/5cd5af8bcc15c610e18a532e7c524b6eb932a7cb4b74c5199a2029b8413a/apis_core_rdf-0.73.1.tar.gz", hash = "sha256:3a781be9730fb4ca42e0de18bfb1021a76bba425b733528b2d573797bf63f4f5", size = 371578, upload-time = "2026-11-05T10:30:02.584Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/91/2c/a92b21c44ff3f395058ce3a482f4cfa9316bb674b75e3b1ac7b029f2125e/apis_core_rdf-0.76.0.tar.gz", hash = "sha256:f174d93e71f639e494e7065f28d4244dc84a081f5a4302963d3250f24961d71f", size = 394536, upload-time = "2026-12-15T08:57:03.725Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b3/cd/7d53172afbb773813f0efdb64ae0969a2a20e0f9187b3bdd0b5c69cca3e1/apis_core_rdf-0.73.1-py3-none-any.whl", hash = "sha256:6827cf02adfb0340f3a5ed14401f6e97895d9859701d5d8a17da19dfa8a84ed9", size = 328773, upload-time = "2026-11-05T10:30:00.749Z" },
+    { url = "https://files.pythonhosted.org/packages/4a/04/0e5b57b9cd51af2078527b8e826f399ef057c738e2eb7154b9cc53a5482b/apis_core_rdf-0.76.0-py3-none-any.whl", hash = "sha256:a164d755d71176c459606c32b0fd544e89c85a65a9382556efb6e37ed21dcdb0", size = 332633, upload-time = "2026-12-15T08:57:02.162Z" },
 ]
 
 [[package]]
@@ -168,7 +168,7 @@ lint = [
 [package.metadata]
 requires-dist = [
     { name = "apis-acdhch-default-settings", specifier = ">=2.25.0,<2.26" },
-    { name = "apis-core-rdf", specifier = ">=0.73.1,<0.74" },
+    { name = "apis-core-rdf", specifier = ">=0.73.1,<0.77" },
     { name = "apis-typesense", specifier = ">=0.2.3,<0.3", index = "https://gitlab.oeaw.ac.at/api/v4/projects/681/packages/pypi/simple" },
     { name = "django-interval", specifier = ">=0.5.4,<0.5.5" },
     { name = "imgproxy", specifier = "~=1.0.0" },
