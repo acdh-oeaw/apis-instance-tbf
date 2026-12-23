@@ -55,7 +55,7 @@ wheels = [
 
 [[package]]
 name = "apis-acdhch-default-settings"
-version = "2.24.2"
+version = "2.25.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "apis-acdhch-django-auditlog" },
@@ -77,12 +77,13 @@ dependencies = [
     { name = "opentelemetry-instrumentation-psycopg" },
     { name = "opentelemetry-instrumentation-psycopg2" },
     { name = "opentelemetry-instrumentation-wsgi" },
+    { name = "rdflib" },
     { name = "requests" },
     { name = "whitenoise" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/8c/9a/d472caf595655ecb8a20d7245fb1a6b218c82146326199d8e5b7d5ab7c47/apis_acdhch_default_settings-2.24.2.tar.gz", hash = "sha256:8bc6d8836c568d56091be4ddb79b42560290454791c4d38c967611af2212dd73", size = 17217, upload-time = "2026-11-09T09:57:21.351Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/58/a0/6152e60d26f5cc41054be4faa797ee601cf60d379e97fb19c3117e584b20/apis_acdhch_default_settings-2.25.0.tar.gz", hash = "sha256:664cdb5adda82c0bfe1cf72a812d73ff47355e25a569fed52294826e0e4a462b", size = 17960, upload-time = "2026-12-15T10:57:45.761Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c5/9a/26050403b8e6d3cc03d38b1ab4775fce5fce417d8a6b93d9fc617de27fee/apis_acdhch_default_settings-2.24.2-py3-none-any.whl", hash = "sha256:f02635440659c340c9046bc00a00f51e27dc18b9d1530dd2b1968143e769d76f", size = 12322, upload-time = "2026-11-09T09:57:20.054Z" },
+    { url = "https://files.pythonhosted.org/packages/9a/64/0338c73c4dc6ec2ee6b73d6c60e5e62da5a7820bd9b2afe30af9b84f11ab/apis_acdhch_default_settings-2.25.0-py3-none-any.whl", hash = "sha256:98f6a1375236ca624ce47b4ce113ea9c20837d656716287c8e786f318c19981b", size = 13242, upload-time = "2026-12-15T10:57:44.484Z" },
 ]
 
 [[package]]
@@ -166,7 +167,7 @@ lint = [
 
 [package.metadata]
 requires-dist = [
-    { name = "apis-acdhch-default-settings", specifier = ">=2.24.2,<2.25" },
+    { name = "apis-acdhch-default-settings", specifier = ">=2.25.0,<2.26" },
     { name = "apis-core-rdf", specifier = ">=0.68.1,<0.69" },
     { name = "apis-typesense", specifier = ">=0.2.3,<0.3", index = "https://gitlab.oeaw.ac.at/api/v4/projects/681/packages/pypi/simple" },
     { name = "django-interval", specifier = ">=0.5.4,<0.5.5" },
