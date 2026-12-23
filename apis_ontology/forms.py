@@ -78,10 +78,6 @@ class PersonForm(BaseModelForm):
         exclude = ["tbit_pid"]
 
 
-class WorkFilterSetForm(BaseFilterSetForm):
-    columns_exclude = ["tbit_category"]
-
-
 class WorkForm(BaseModelForm):
     class Meta(GenericModelForm.Meta):
         exclude = ["tbit_category"]
